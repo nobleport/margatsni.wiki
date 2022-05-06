@@ -1,0 +1,63 @@
+# Postgres Database Schema
+
+## `users`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `username`        | string    | not null, indexed, unique |
+| `email`           | string    | not null, indexed, unique |         
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
++ index on `username, unique: true`
++ index on `email, unique: true`
++ index on `session_token, unique: true`
++ `user has_many pics`
++ `user has_many comments`
+  
+## `pics`
+| column name          | data type     | details                        |
+|:---------------------|:-------------:|:-------------------------------|
+| `id`                 | integer       | not null, primary key          |
+| `picture`            | ActiveStorage | not null                       |
+| `poster_id`          | integer       | not null, indexed, foreign key |
+| `created_at`         | datetime      | not null                       |
+| `updated_at`         | datetime      | not null                       |
+
++ `poster_id` references `users`
++ index on `author_id`
++ `belongs_to user`
++ `has_many comments'
+
+## `comments`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `body`            | string    | not null, primary key          |
+| `author_id`       | integer   | not null, indexed, foreign key |
+| `pic_id`          | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `user_id` references `users`  
++ `pic_id` references `pic`
++ index on `[:pic_id, :user_id], unique: true`
++ `belongs_to pic`
++ `belongs_to author`
+  
+## `likes`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `pic_id`          | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `user_id` references `users`  
++ `pic_id` references `pic`
++ index on `[:pic_id, :user_id], unique: true`
++ `belongs_to pic`
++ `belongs_to user`
