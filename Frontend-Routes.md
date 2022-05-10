@@ -1,0 +1,26 @@
+## Frontend Routes
++ `/`
+  + `Splash`
++ `/login`
+  + `SessionForm`
++ `/signup`
+  + `SessionForm`
++ `/feed`
+  + `PicsIndex`
+    + `PicsIndexItem`
+       + `CommentsIndex`
+       + `CommentsIndexItem`
+       + `NewCommentComponent`
++ `/users/:userId`
+  + `ProfileComponent`
+  + `PicsIndex`
+    + `PicsIndexItem`
+       + `CommentsIndex`
+       + `CommentsIndexItem`
+       + `NewCommentComponent`
++ `/pics/new`
+  + `NewPicsForm`
++ `/pics/:picId`
+  + `PicsShow`
++ `/pics/:picId/edit`
+  + `EditPicForm`
