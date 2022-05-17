@@ -1,4 +1,6 @@
-Welcome to the instagram-clone wiki!
+Welcome to the margatsni wiki!
+Live link to the website on Heroku:
+https://margatsni123.herokuapp.com/
 
 #  MVP List
 
